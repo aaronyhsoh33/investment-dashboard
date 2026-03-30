@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Token {
+  id              Int      @id @default(autoincrement())
+  contractAddress String   @unique @map("contract_address")
+  symbol          String
+  name            String
+  nav             Float
+  price           Float
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  redemptions RedemptionRequest[]
+
+  @@map("tokens")
+}
+
+model RedemptionRequest {
+  id            String   @id @default(uuid())
+  walletAddress String   @map("wallet_address")
+  tokenAddress  String   @map("token_address")
+  tokenAmount   String   @map("token_amount")
+  signature     String
+  status        String   @default("pending")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  token Token @relation(fields: [tokenAddress], references: [contractAddress])
+
+  @@map("redemption_requests")
+}

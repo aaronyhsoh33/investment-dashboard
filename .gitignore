@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Environment files (contain secrets)
+.env
+.env.local
+backend/.env
+frontend/.env.local
+
+# Build output
+dist/
+.next/
+
+# Prisma generated client
+backend/node_modules/
+
+# Internal planning docs
+docs/plans/
+
+# Misc
+.DS_Store
+*.log
